@@ -1,0 +1,8 @@
+secret.env
+*.env
+ig-state.json
+chrome-profile*/
+*.png
+__pycache__/
+.venv/
+.DS_Store

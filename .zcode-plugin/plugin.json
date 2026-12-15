@@ -1,0 +1,9 @@
+{
+  "name": "supra-ig",
+  "version": "0.1.0",
+  "description": "SUPRA Instagram human-ops and Tengiz outreach. Never auto-type the @supra.smm password, never headless-login, no bursts, no IG cold DMs. First touch is Tengiz short form. Wedge is deposits, not Rezto replacement. Use for any IG, social, outreach, WhatsApp, venue lead, Khedi, or posting task.",
+  "author": {
+    "name": "romangalaxys10-spec"
+  },
+  "skills": "./skills"
+}
