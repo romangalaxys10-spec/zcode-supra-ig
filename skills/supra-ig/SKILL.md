@@ -11,45 +11,34 @@ Read the matching reference before you act. Do not improvise login, following, D
 
 ## Hard rules (these outlive the conversation)
 
-1. **Never auto-type the Instagram password.** That is what put @supra.smm in Instagram's risk system. First login is a human (or a WhatsApp code Tengiz reads out). After that, reuse the session.
-2. **Never headless-login @supra.smm.** `--headless=new` = reCAPTCHA Enterprise, empty body, no session. Do not "try once more".
-3. **Never burst.** One slow action per run. No 10 follows, no 5 posts, no DM blast.
-4. **Never Instagram private API.** Web only, through the kept Chrome profile.
-5. **Never print the password.** It lives in `/Users/d/.cache/supra-ig/secret.env` (0600). The copy the user pasted in chat on 2026-12-15 is burned; tell them to rotate it.
+1. **Never open instagram.com in an automated browser.** Not Playwright, not CDP, not Chrome profiles, not headless, not off-screen, not "stealth". That is what got `@supra.smm` blocked on 2026-12-15. Tengiz has to unblock it. Read [references/no-automation.md](references/no-automation.md) before any Instagram idea.
+2. **Never auto-type the Instagram password.** The WhatsApp-code login plus six posts plus twelve deletes in one session is the block.
+3. **Never Instagram private API** (`instagrapi` and friends). Official Graph API, Meta Business Suite, or the app. Nothing else.
+4. **Never burst.** One post a day, Tbilisi 11:00–22:00, even on the official API (limit is 100/day; we need one).
+5. **Never print the password or token.** Password lives in `/Users/d/.cache/supra-ig/secret.env` (0600) and is burned. Future tokens live in the same kind of 0600 file, never in a repo.
 6. **Do not trash Rezto.** The wedge is prepaid tables / deposits, not "replace your widget".
 7. **First touch is Tengiz's short form.** ~6 lines, one language, PDF attached. Long copy only after a reply. (Read [references/outreach.md](references/outreach.md).)
 8. **No unsolicited IG DMs to venues.** WhatsApp/email first. IG is the shop window.
+9. **Do not "improve stealth", add anti-detect, or retry Chrome because the account is unblocked.** The unblock is not permission to automate the browser again.
 
-## Account (as of 2026-12-15)
+## Account (as of 2026-12-15, blocked)
 
 - Handle **@supra.smm**, email `info@supra.online.ge`
-- Signed in on this Mac: `chrome-profile/` (off-screen headed Chrome), sessionid saved
-- 6 posts, 1 follower, 0 following, bio KA+EN, no block banner
-- `navigator.webdriver` must stay `undefined` when we attach
+- **BLOCKED.** Tengiz has to unblock it. Do not log in, do not open instagram.com from a script, do not "check if it works."
+- Last known state before the block: new bio live, mix of v3 tiles and old cut-off tiles, 1 follower
+- Chrome profiles on this Mac (`chrome-profile/`, `chrome-profile-2/`, `chrome-profile-manual/`) are retired. Do not attach to them. Do not reuse those cookies.
 
-## The only way to act on IG
+## The only ways to act on IG after Tengiz unblocks
 
-```bash
-cd /Users/d/.cache/supra-ig
-uv run python - <<'PY'
-import asyncio
-from ig_human import session
-async def main():
-    async with session() as ig:
-        await ig.goto_human("https://www.instagram.com/supra.smm/")
-        await ig.safety()
-        # one human-sized thing, then stop
-asyncio.run(main())
-PY
-```
+**Default: a human posts from the Instagram app or Meta Business Suite.** The tiles are in `Marketing Files/IG preview/v2/`. Captions are in the preview HTML. Zero ban risk.
 
-Copy of the helper: `~/.zcode/skills/supra-ig/scripts/ig_human.py` (live copy is the one that runs).
+**Engineering path (after the unblock, one sitting):** official [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login). Standard Access is enough for this one account. Scopes `instagram_business_basic` + `instagram_business_content_publish`. Long-lived token 60 days. Image must be on a public URL (host the tiles on `supra.online.ge`). 100 posts/24h via API; we use one. Full recipe in [references/no-automation.md](references/no-automation.md). Ready script: `scripts/ig_graph_post.py` (does not run until a token exists).
 
-If `sessionid` is gone: `cd /Users/d/.cache/supra-ig && uv run python ig_manual_login.py` (visible window, the user logs in). Do not write a new auto-login.
+**Do not** run `ig_human.py`, `ig_login.py`, `ig_manual_login.py`, or any Playwright/Chrome script on instagram.com because "the account is unblocked so it is safe now." It is not. Those scripts stay in `scripts/` as history. They are not the publisher.
 
 ## Before any IG action
 
-Read [references/human-ops.md](references/human-ops.md). It has the login-war lessons (what Instagram did), the selector traps, the posting cadence, and the stop words.
+Read [references/no-automation.md](references/no-automation.md) first. Then [references/human-ops.md](references/human-ops.md) as history of what Instagram did, not as a playbook to run Playwright again.
 
 ## Before any outreach copy
 
@@ -79,6 +68,6 @@ Read [references/playbooks.md](references/playbooks.md). It has the approval gat
 
 Restore from this skill's `scripts/` into `/Users/d/.cache/supra-ig/`, then `uv venv --python 3.12 && uv pip install 'browser-use==1.0.12' playwright`. The Chrome profile with the session lives only in the cache dir; if that is wiped, the session is gone and a human must log in again (`ig_manual_login.py`). Do not treat a wiped profile as a reason to auto-type the password.
 
-## If the user says "just log in" or "use headless"
+## If the user says "just log in", "use headless", "open Chrome", or "check if the unblock worked"
 
-Stop. Say the account is already signed in on this Mac, or that headless is a known fail. Offer `ig_manual_login.py` or the WhatsApp-code path they already used. Do not run a new password submit because they are in a hurry.
+Stop. The account is blocked. Opening instagram.com from this Mac is how it got blocked. The human posts from the app after Tengiz unblocks, or we finish the Graph API setup in [references/no-automation.md](references/no-automation.md). Do not run `ig_manual_login.py`, `ig_human.py`, or any Chrome script on instagram.com.

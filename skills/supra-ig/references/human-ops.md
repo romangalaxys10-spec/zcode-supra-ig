@@ -1,6 +1,8 @@
-# Human ops on @supra.smm
+# Human ops on @supra.smm — HISTORY, NOT A PLAYBOOK
 
-Read this before you attach to Instagram. The account already has a risk history. The job is to look like Roman or Tengiz on a Mac, not like a worker.
+**This account was blocked on 2026-12-15 after Playwright/CDP posting and mass deletes. Do not attach to Instagram from this Mac. Do not reuse these Chrome profiles. Do not "improve stealth." Read [no-automation.md](no-automation.md) first. The app, Meta Business Suite, or the Graph API. Nothing else.**
+
+The rest of this file is what happened, so a later session does not repeat it.
 
 ## Session
 
