@@ -94,11 +94,13 @@ Do not connect a third-party scheduler that asks for the Instagram password. Tha
 
 - Playwright / CDP / Chrome profiles on instagram.com
 - Headless or off-screen or "stealth" browsers
+- Anti-detect engines (Obscura, Multilogin, GoLogin, Dolphin, undetected-chromedriver)
 - `instagrapi`, `instagram-private-api`, unofficial GraphQL
-- Anti-detect browsers, fingerprint patches, residential proxies for IG
+- Fingerprint patches, residential proxies for IG
 - Mass posting, mass deletes, mass follows, mass DMs
 - Login storms
 - "Just this once, it's our own account"
+- "The account is unblocked, so Chrome is safe now"
 
 The own-account argument is how we got here. Own account, official API or the app. Nothing else.
 
