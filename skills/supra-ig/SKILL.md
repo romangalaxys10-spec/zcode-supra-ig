@@ -51,6 +51,7 @@ Read [references/playbooks.md](references/playbooks.md). It has the approval gat
 ## Content voice
 
 - KA primary, RU close second, EN for tourists. No AI-isms. Short declarative sentences.
+- **Russian text follows the `human-writing` skill** (installed): no канцелярит, verbs over noun chains, max one em dash per paragraph, no fake "не X, а Y" contrasts, no invented triples, rhythm follows meaning. Public RU captions get a human-pass before publishing.
 - Post in Tbilisi hours 11:00–22:00. One post a day max for the first two weeks.
 - Captions: what the venue gets, not "we are thrilled to announce".
 - Avoid-ai-writing rules apply to every caption and every outreach line.
